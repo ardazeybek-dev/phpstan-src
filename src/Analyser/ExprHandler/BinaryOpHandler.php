@@ -101,13 +101,18 @@ final class BinaryOpHandler implements ExprHandler
 		$rightResult = $nodeScopeResolver->processExprNode($stmt, $expr->right, $leftResult->getScope(), $storage, $nodeCallback, $context->enterDeepKeepingValueFlow());
 		$throwPoints = array_merge($leftResult->getThrowPoints(), $rightResult->getThrowPoints());
 		$impurePoints = array_merge($leftResult->getImpurePoints(), $rightResult->getImpurePoints());
-		if (
-			($expr instanceof BinaryOp\Div || $expr instanceof BinaryOp\Mod) &&
+		if ($expr instanceof BinaryOp\Div || $expr instanceof BinaryOp\Mod) {
 			// the right operand was just processed on $leftResult's scope; read its
 			// result instead of re-walking via Scope::getType().
-			!$rightResult->getType()->toNumber()->isSuperTypeOf(new ConstantIntegerType(0))->no()
-		) {
-			$throwPoints[] = InternalThrowPoint::createExplicit($leftResult->getScope(), new ObjectType(DivisionByZeroError::class), $expr, false);
+			$divisorType = $rightResult->getType();
+			// % casts its operands to int, so 0.5 is a zero divisor too
+			$divisorType = $expr instanceof BinaryOp\Mod ? $divisorType->toInteger() : $divisorType->toNumber();
+			if (
+				!$divisorType->isSuperTypeOf(new ConstantIntegerType(0))->no()
+				|| !$divisorType->isSuperTypeOf(new ConstantFloatType(0.0))->no()
+			) {
+				$throwPoints[] = InternalThrowPoint::createExplicit($leftResult->getScope(), new ObjectType(DivisionByZeroError::class), $expr, false);
+			}
 		}
 		if ($expr instanceof BinaryOp\Concat) {
 			$leftToStringResult = $this->implicitToStringCallHelper->processImplicitToStringCall($expr->left, $scope, $leftResult);

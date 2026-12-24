@@ -30,6 +30,7 @@ use PHPStan\Node\Variable\VariableWrite;
 use PHPStan\Reflection\InitializerExprTypeResolver;
 use PHPStan\ShouldNotHappenException;
 use PHPStan\Turbo\ShadowedByTurboExtension;
+use PHPStan\Type\Constant\ConstantFloatType;
 use PHPStan\Type\Constant\ConstantIntegerType;
 use PHPStan\Type\MixedType;
 use PHPStan\Type\ObjectType;
@@ -271,11 +272,16 @@ final class AssignOpHandler implements ExprHandler
 		$scope = $assignResult->getScope();
 		$throwPoints = $assignResult->getThrowPoints();
 		$impurePoints = $assignResult->getImpurePoints();
-		if (
-			($expr instanceof Expr\AssignOp\Div || $expr instanceof Expr\AssignOp\Mod) &&
-			!$rhsResult->getTypeOnScope($scope, false)->toNumber()->isSuperTypeOf(new ConstantIntegerType(0))->no()
-		) {
-			$throwPoints[] = InternalThrowPoint::createExplicit($scope, new ObjectType(DivisionByZeroError::class), $expr, false);
+		if ($expr instanceof Expr\AssignOp\Div || $expr instanceof Expr\AssignOp\Mod) {
+			$divisorType = $rhsResult->getTypeOnScope($scope, false);
+			// % casts its operands to int, so 0.5 is a zero divisor too
+			$divisorType = $expr instanceof Expr\AssignOp\Mod ? $divisorType->toInteger() : $divisorType->toNumber();
+			if (
+				!$divisorType->isSuperTypeOf(new ConstantIntegerType(0))->no()
+				|| !$divisorType->isSuperTypeOf(new ConstantFloatType(0.0))->no()
+			) {
+				$throwPoints[] = InternalThrowPoint::createExplicit($scope, new ObjectType(DivisionByZeroError::class), $expr, false);
+			}
 		}
 		if ($expr instanceof Expr\AssignOp\Concat) {
 			$toStringResult = $this->implicitToStringCallHelper->processImplicitToStringCall($expr->expr, $scope, $rhsResult);

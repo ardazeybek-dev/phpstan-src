@@ -519,7 +519,8 @@ public:
 			// result instead of re-walking via Scope::getType().
 			zv::Val rightType = pt_expression_result_get_type(rightResult.raw());
 			if (UNEXPECTED(rightType.isUndef())) return zv::Val();
-			zv::Val rightNumber = toNumber(rightType.raw());
+			// % casts its operands to int, so 0.5 is a zero divisor too
+			zv::Val rightNumber = kind == KIND_MOD ? pt_type_call(Z_OBJ_P(rightType.raw()), PT_LC("tointeger"), 0, NULL) : toNumber(rightType.raw());
 			if (UNEXPECTED(rightNumber.isUndef())) return zv::Val();
 			if (UNEXPECTED(Z_TYPE_P(rightNumber.raw()) != IS_OBJECT)) {
 				zend_throw_error(NULL, "Call to a member function isSuperTypeOf() on %s", zend_zval_value_name(rightNumber.raw()));
@@ -529,6 +530,12 @@ public:
 			if (UNEXPECTED(zero.isUndef())) return zv::Val();
 			int no = superTypeVerdict(rightNumber.raw(), zero.raw(), PT_TRI_NO);
 			if (UNEXPECTED(no < 0)) return zv::Val();
+			if (no) {
+				zero = pt_type_new_constant_float(0.0);
+				if (UNEXPECTED(zero.isUndef())) return zv::Val();
+				no = superTypeVerdict(rightNumber.raw(), zero.raw(), PT_TRI_NO);
+				if (UNEXPECTED(no < 0)) return zv::Val();
+			}
 			if (!no) {
 				zv::Val className = zv::Val::string(pt_boh_division_by_zero_error);
 				zv::Val errorType = pt_type_new_object_type(className.raw());

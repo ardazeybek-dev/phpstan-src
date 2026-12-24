@@ -608,21 +608,7 @@ class CatchWithUnthrownExceptionRuleTest extends RuleTestCase
 			],
 			[
 				'Dead catch - DivisionByZeroError is never thrown in the try block.',
-				121,
-			],
-			[
-				'Dead catch - DivisionByZeroError is never thrown in the try block.',
-				125,
-			],
-			[
-				// throw point not implemented yet, because there is no way to narrow float value by !== 0.0
-				'Dead catch - DivisionByZeroError is never thrown in the try block.',
 				139,
-			],
-			[
-				// throw point not implemented yet, because there is no way to narrow float value by !== 0.0
-				'Dead catch - DivisionByZeroError is never thrown in the try block.',
-				143,
 			],
 			[
 				'Dead catch - DivisionByZeroError is never thrown in the try block.',
@@ -650,21 +636,30 @@ class CatchWithUnthrownExceptionRuleTest extends RuleTestCase
 			],
 			[
 				'Dead catch - DivisionByZeroError is never thrown in the try block.',
-				264,
-			],
-			[
-				'Dead catch - DivisionByZeroError is never thrown in the try block.',
-				268,
-			],
-			[
-				// throw point not implemented yet, because there is no way to narrow float value by !== 0.0
-				'Dead catch - DivisionByZeroError is never thrown in the try block.',
 				282,
 			],
+		]);
+	}
+
+	#[RequiresPhp('>= 8.0.0')]
+	public function testBug12865(): void
+	{
+		$this->analyse([__DIR__ . '/data/bug-12865.php'], [
 			[
-				// throw point not implemented yet, because there is no way to narrow float value by !== 0.0
 				'Dead catch - DivisionByZeroError is never thrown in the try block.',
-				286,
+				26,
+			],
+			[
+				'Dead catch - DivisionByZeroError is never thrown in the try block.',
+				36,
+			],
+			[
+				'Dead catch - DivisionByZeroError is never thrown in the try block.',
+				40,
+			],
+			[
+				'Dead catch - DivisionByZeroError is never thrown in the try block.',
+				54,
 			],
 		]);
 	}

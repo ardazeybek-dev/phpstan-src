@@ -500,15 +500,25 @@ public:
 		AOH_VAL(scope, aohResultScope(assignResult.raw()));
 		AOH_VAL(throwPoints, aohResultThrowPoints(assignResult.raw()));
 		AOH_VAL(impurePoints, aohResultImpurePoints(assignResult.raw()));
-		if (aohIs(expr, PT_CLASS_ASSIGN_OP_DIV) || aohIs(expr, PT_CLASS_ASSIGN_OP_MOD)) {
+		bool isMod = aohIs(expr, PT_CLASS_ASSIGN_OP_MOD);
+		if (isMod || aohIs(expr, PT_CLASS_ASSIGN_OP_DIV)) {
 			AOH_VAL(rhsType, pt_expression_result_get_type_on_scope(rhsResult.raw(), scope.raw(), false));
-			AOH_VAL(number, pt_type_call(Z_OBJ_P(rhsType.raw()), PT_LC("tonumber"), 0, NULL));
+			// % casts its operands to int, so 0.5 is a zero divisor too
+			AOH_VAL(number, isMod ? pt_type_call(Z_OBJ_P(rhsType.raw()), PT_LC("tointeger"), 0, NULL) : pt_type_call(Z_OBJ_P(rhsType.raw()), PT_LC("tonumber"), 0, NULL));
 			zval zeroType;
 			AOH_OK(pt_constant_integer_type_new(&zeroType, 0));
 			zv::Val zero = zv::Val::adopt(zeroType);
 			AOH_VAL(isSuper, pt_type_op(Z_OBJ_P(number.raw()), PT_OP_IS_SUPER_TYPE_OF, 1, zero.raw()));
 			zend_long isSuperValue = aohTri(isSuper.raw());
 			AOH_OK(isSuperValue >= 0);
+			if (isSuperValue == PT_TRI_NO) {
+				zval zeroFloatType;
+				AOH_OK(pt_constant_float_type_new(&zeroFloatType, 0.0));
+				zv::Val zeroFloat = zv::Val::adopt(zeroFloatType);
+				AOH_VAL(isSuperFloat, pt_type_op(Z_OBJ_P(number.raw()), PT_OP_IS_SUPER_TYPE_OF, 1, zeroFloat.raw()));
+				isSuperValue = aohTri(isSuperFloat.raw());
+				AOH_OK(isSuperValue >= 0);
+			}
 			if (isSuperValue != PT_TRI_NO) {
 				zv::Val className = zv::Val::string(PT_LC("DivisionByZeroError"));
 				AOH_VAL(errorType, pt_type_new_object_type(className.raw()));
