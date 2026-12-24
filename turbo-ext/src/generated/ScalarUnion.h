@@ -28,71 +28,73 @@ inline constexpr char strings[] =
 	"items\0" /* 22 */
 	"touches\0" /* 28 */
 	"create\0" /* 36 */
-	"constantKey\0" /* 43 */
-	"mergeIntervals\0" /* 55 */
-	"operands\0" /* 70 */
-	"intersectIntegers\0" /* 79 */
-	"membersToRemove\0" /* 97 */
-	"removeIntegers\0" /* 113 */
-	"getIntegerIntervals\0" /* 128 */
-	"bound\0" /* 148 */
-	"successor\0" /* 154 */
-	"predecessor\0" /* 164 */
-	"intervals\0" /* 176 */
-	"createIntegers\0" /* 186 */
-	"coalesceIntervals\0" /* 201 */
-	"left\0" /* 219 */
-	"right\0" /* 224 */
-	"intersectIntervals\0" /* 230 */
-	"a\0" /* 249 */
-	"b\0" /* 251 */
-	"compareBound\0" /* 253 */
-	"refinements\0" /* 266 */
-	"constantStrings\0" /* 278 */
-	"unionStrings\0" /* 294 */
-	"item\0" /* 307 */
-	"widenConstant\0" /* 312 */
-	"cells\0" /* 326 */
-	"isHeldByOne\0" /* 332 */
-	"values"; /* 344 */
+	"rangeKey\0" /* 43 */
+	"constantKey\0" /* 52 */
+	"mergeIntervals\0" /* 64 */
+	"operands\0" /* 79 */
+	"intersectIntegers\0" /* 88 */
+	"membersToRemove\0" /* 106 */
+	"removeIntegers\0" /* 122 */
+	"getIntegerIntervals\0" /* 137 */
+	"bound\0" /* 157 */
+	"successor\0" /* 163 */
+	"predecessor\0" /* 173 */
+	"intervals\0" /* 185 */
+	"createIntegers\0" /* 195 */
+	"coalesceIntervals\0" /* 210 */
+	"left\0" /* 228 */
+	"right\0" /* 233 */
+	"intersectIntervals\0" /* 239 */
+	"a\0" /* 258 */
+	"b\0" /* 260 */
+	"compareBound\0" /* 262 */
+	"refinements\0" /* 275 */
+	"constantStrings\0" /* 287 */
+	"unionStrings\0" /* 303 */
+	"item\0" /* 316 */
+	"widenConstant\0" /* 321 */
+	"cells\0" /* 335 */
+	"isHeldByOne\0" /* 341 */
+	"values"; /* 353 */
 inline constexpr reg::PackedArg args[] = {
 	reg::packed(0, MAY_BE_ARRAY), /* unionNumbers $members */
 	reg::packed(8, MAY_BE_ARRAY), /* unionNumbers return */
 	reg::packed(22, MAY_BE_ARRAY), /* mergeIntervals $items */
 	reg::packed(28, MAY_BE_CALLABLE), /* mergeIntervals $touches */
 	reg::packed(36, MAY_BE_CALLABLE), /* mergeIntervals $create */
-	reg::packed(43, MAY_BE_CALLABLE), /* mergeIntervals $constantKey */
+	reg::packed(43, MAY_BE_CALLABLE), /* mergeIntervals $rangeKey */
+	reg::packed(52, MAY_BE_CALLABLE), /* mergeIntervals $constantKey */
 	reg::packed(8, MAY_BE_ARRAY), /* mergeIntervals return */
-	reg::packed(70, MAY_BE_ARRAY), /* intersectIntegers $operands */
+	reg::packed(79, MAY_BE_ARRAY), /* intersectIntegers $operands */
 	reg::packed(8, MAY_BE_NULL | MAY_BE_ARRAY), /* intersectIntegers return */
 	reg::packed(0, MAY_BE_ARRAY), /* removeIntegers $members */
-	reg::packed(97, MAY_BE_ARRAY), /* removeIntegers $membersToRemove */
+	reg::packed(106, MAY_BE_ARRAY), /* removeIntegers $membersToRemove */
 	reg::packed(8, MAY_BE_NULL | MAY_BE_ARRAY), /* removeIntegers return */
 	reg::packed(0, MAY_BE_ARRAY), /* getIntegerIntervals $members */
 	reg::packed(8, MAY_BE_NULL | MAY_BE_ARRAY), /* getIntegerIntervals return */
-	reg::packed(148, MAY_BE_LONG | MAY_BE_DOUBLE), /* successor $bound */
+	reg::packed(157, MAY_BE_LONG | MAY_BE_DOUBLE), /* successor $bound */
 	reg::packed(8, MAY_BE_LONG | MAY_BE_DOUBLE), /* successor return */
-	reg::packed(148, MAY_BE_LONG | MAY_BE_DOUBLE), /* predecessor $bound */
+	reg::packed(157, MAY_BE_LONG | MAY_BE_DOUBLE), /* predecessor $bound */
 	reg::packed(8, MAY_BE_LONG | MAY_BE_DOUBLE), /* predecessor return */
-	reg::packed(176, MAY_BE_ARRAY), /* createIntegers $intervals */
+	reg::packed(185, MAY_BE_ARRAY), /* createIntegers $intervals */
 	reg::packed(8, MAY_BE_ARRAY), /* createIntegers return */
-	reg::packed(176, MAY_BE_ARRAY), /* coalesceIntervals $intervals */
+	reg::packed(185, MAY_BE_ARRAY), /* coalesceIntervals $intervals */
 	reg::packed(8, MAY_BE_ARRAY), /* coalesceIntervals return */
-	reg::packed(219, MAY_BE_ARRAY), /* intersectIntervals $left */
-	reg::packed(224, MAY_BE_ARRAY), /* intersectIntervals $right */
+	reg::packed(228, MAY_BE_ARRAY), /* intersectIntervals $left */
+	reg::packed(233, MAY_BE_ARRAY), /* intersectIntervals $right */
 	reg::packed(8, MAY_BE_ARRAY), /* intersectIntervals return */
-	reg::packed(249, MAY_BE_NULL | MAY_BE_LONG), /* compareBound $a */
-	reg::packed(251, MAY_BE_NULL | MAY_BE_LONG), /* compareBound $b */
+	reg::packed(258, MAY_BE_NULL | MAY_BE_LONG | MAY_BE_DOUBLE), /* compareBound $a */
+	reg::packed(260, MAY_BE_NULL | MAY_BE_LONG | MAY_BE_DOUBLE), /* compareBound $b */
 	reg::packed(8, MAY_BE_LONG), /* compareBound return */
-	reg::packed(266, MAY_BE_ARRAY), /* unionStrings $refinements */
-	reg::packed(278, MAY_BE_ARRAY), /* unionStrings $constantStrings */
+	reg::packed(275, MAY_BE_ARRAY), /* unionStrings $refinements */
+	reg::packed(287, MAY_BE_ARRAY), /* unionStrings $constantStrings */
 	reg::packed(8, MAY_BE_ARRAY), /* unionStrings return */
-	reg::packed(307, MAY_BE_ARRAY), /* widenConstant $item */
+	reg::packed(316, MAY_BE_ARRAY), /* widenConstant $item */
 	reg::packed(8, MAY_BE_LONG), /* widenConstant return */
 	reg::packed(22, MAY_BE_ARRAY), /* isHeldByOne $items */
-	reg::packed(326, MAY_BE_LONG), /* isHeldByOne $cells */
+	reg::packed(335, MAY_BE_LONG), /* isHeldByOne $cells */
 	reg::packed(8, MAY_BE_BOOL), /* isHeldByOne return */
-	reg::packed(344, MAY_BE_ARRAY), /* values $values */
+	reg::packed(353, MAY_BE_ARRAY), /* values $values */
 	reg::packed(8, MAY_BE_ARRAY), /* values return */
 };
 using Sig = reg::Sig<strings, args>;
@@ -101,20 +103,20 @@ using Sig = reg::Sig<strings, args>;
 /* the signatures of the methods the class declares itself (a used trait's are in the trait's header) */
 namespace sig {
 inline constexpr sigtab::Sig unionNumbers = { { 9 /* unionNumbers */, 1, 0, 1, 1, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig mergeIntervals = { { 55 /* mergeIntervals */, 4, 2, 4, 6, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig intersectIntegers = { { 79 /* intersectIntegers */, 1, 7, 1, 8, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig removeIntegers = { { 113 /* removeIntegers */, 2, 9, 2, 11, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig getIntegerIntervals = { { 128 /* getIntegerIntervals */, 1, 12, 1, 13, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig successor = { { 154 /* successor */, 1, 14, 1, 15, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig predecessor = { { 164 /* predecessor */, 1, 16, 1, 17, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig createIntegers = { { 186 /* createIntegers */, 1, 18, 1, 19, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig coalesceIntervals = { { 201 /* coalesceIntervals */, 1, 20, 1, 21, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig intersectIntervals = { { 230 /* intersectIntervals */, 2, 22, 2, 24, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig compareBound = { { 253 /* compareBound */, 2, 25, 2, 27, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig unionStrings = { { 294 /* unionStrings */, 2, 28, 2, 30, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig widenConstant = { { 312 /* widenConstant */, 1, 31, 1, 32, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig isHeldByOne = { { 332 /* isHeldByOne */, 2, 33, 2, 35, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
-inline constexpr sigtab::Sig values = { { 344 /* values */, 1, 36, 1, 37, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig mergeIntervals = { { 64 /* mergeIntervals */, 5, 2, 5, 7, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig intersectIntegers = { { 88 /* intersectIntegers */, 1, 8, 1, 9, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig removeIntegers = { { 122 /* removeIntegers */, 2, 10, 2, 12, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig getIntegerIntervals = { { 137 /* getIntegerIntervals */, 1, 13, 1, 14, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig successor = { { 163 /* successor */, 1, 15, 1, 16, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig predecessor = { { 173 /* predecessor */, 1, 17, 1, 18, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig createIntegers = { { 195 /* createIntegers */, 1, 19, 1, 20, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig coalesceIntervals = { { 210 /* coalesceIntervals */, 1, 21, 1, 22, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig intersectIntervals = { { 239 /* intersectIntervals */, 2, 23, 2, 25, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig compareBound = { { 262 /* compareBound */, 2, 26, 2, 28, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig unionStrings = { { 303 /* unionStrings */, 2, 29, 2, 31, ZEND_ACC_PUBLIC | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig widenConstant = { { 321 /* widenConstant */, 1, 32, 1, 33, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig isHeldByOne = { { 341 /* isHeldByOne */, 2, 34, 2, 36, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
+inline constexpr sigtab::Sig values = { { 353 /* values */, 1, 37, 1, 38, ZEND_ACC_PRIVATE | ZEND_ACC_STATIC } };
 } // namespace sig
 
 } // namespace ptdecl::ScalarUnion

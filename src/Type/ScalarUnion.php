@@ -47,7 +47,7 @@ final class ScalarUnion
 			}
 			$floatIntervals = $numbers->getFloatIntervals();
 			foreach ($floatIntervals as [$min, $max]) {
-				$floats[] = [FloatRangeType::toOrdinal($min), FloatRangeType::toOrdinal($max), $type, $index];
+				$floats[] = [$min, $max, $type, $index];
 			}
 			if (!$numbers->hasNan()) {
 				continue;
@@ -65,13 +65,15 @@ final class ScalarUnion
 			$integers,
 			static fn (?int $max, ?int $min): bool => $max === null || $min === null || $min - 1 <= $max,
 			static fn (?int $min, ?int $max): Type => IntegerRangeType::fromInterval($min, $max),
+			static fn (array $item): string => ($item[0] ?? 'min') . ':' . ($item[1] ?? 'max'),
 			static fn (array $item): string => (string) $item[0],
 		);
 		[$floatRanges, $floatConstants] = self::mergeIntervals(
 			$floats,
-			static fn (int $max, int $min): bool => $min - 1 <= $max,
-			static fn (int $min, int $max): Type => FloatRangeType::fromInterval(FloatRangeType::fromOrdinal($min), FloatRangeType::fromOrdinal($max)),
-			// both zeros are one ordinal, but two constants
+			static fn (float $max, float $min): bool => $min <= $max || $min === FloatRangeType::next($max),
+			static fn (float $min, float $max): Type => FloatRangeType::fromInterval($min, $max),
+			static fn (array $item): string => pack('d2', $item[0], $item[1]),
+			// both zeros are one bound, but two constants
 			static fn (array $item): string => pack('d', $item[2]->getConstantScalarValues()[0]),
 		);
 
@@ -98,14 +100,15 @@ final class ScalarUnion
 	}
 
 	/**
-	 * @template T of int|null
+	 * @template T of int|float|null
 	 * @param list<array{T, T, Type, int}> $items
 	 * @param callable(T, T): bool $touches whether an interval starting at the second bound meets one ending at the first
 	 * @param callable(T, T): Type $create
+	 * @param callable(array{T, T, Type, int}): string $rangeKey
 	 * @param callable(array{T, T, Type, int}): string $constantKey
 	 * @return array{list<Type>, array<int, Type>}
 	 */
-	private static function mergeIntervals(array $items, callable $touches, callable $create, callable $constantKey): array
+	private static function mergeIntervals(array $items, callable $touches, callable $create, callable $rangeKey, callable $constantKey): array
 	{
 		if ($items === []) {
 			return [[], []];
@@ -113,13 +116,13 @@ final class ScalarUnion
 
 		// A range repeated adds nothing: sorted after the first one of its
 		// bounds, it never takes that one's place. A constant stays, both
-		// zeros being one ordinal but two constants.
+		// zeros being one bound but two constants.
 		$seenBounds = [];
 		foreach ($items as $k => $item) {
 			if ($item[0] !== null && $item[0] === $item[1]) {
 				continue;
 			}
-			$bounds = ($item[0] ?? 'min') . ':' . ($item[1] ?? 'max');
+			$bounds = $rangeKey($item);
 			if (isset($seenBounds[$bounds])) {
 				unset($items[$k]);
 				continue;
@@ -359,7 +362,7 @@ final class ScalarUnion
 	}
 
 	/** Orders the lower bounds, null being the smallest. */
-	private static function compareBound(?int $a, ?int $b): int
+	private static function compareBound(int|float|null $a, int|float|null $b): int
 	{
 		if ($a === null || $b === null) {
 			return ($a === null ? 0 : 1) <=> ($b === null ? 0 : 1);
