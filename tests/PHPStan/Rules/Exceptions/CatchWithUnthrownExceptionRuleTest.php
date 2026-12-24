@@ -647,7 +647,7 @@ class CatchWithUnthrownExceptionRuleTest extends RuleTestCase
 		$this->analyse([__DIR__ . '/data/bug-12865.php'], [
 			[
 				'Dead catch - DivisionByZeroError is never thrown in the try block.',
-				26,
+				27,
 			],
 			[
 				'Dead catch - DivisionByZeroError is never thrown in the try block.',
